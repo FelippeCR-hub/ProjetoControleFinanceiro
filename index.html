@@ -1,0 +1,368 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controle Financeiro - Projeto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="dark">
+    <div class="grain"></div>
+    <div class="scanlines"></div>
+    <div class="particles"></div>
+    <div class="crt"></div>
+    <header class="nav">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Controle Financeiro - Projeto</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#assinaturas">Assinaturas</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#metas">Metas</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="themeToggle" aria-pressed="true">Modo claro</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Controle financeiro pessoal</p>
+          <h1 class="glitch" data-text="Controle suas finanças com um sistema direto e confiável.">
+            Controle suas finanças com um sistema direto e confiável.
+          </h1>
+          <p class="hero-copy">
+            Dashboard, simulador de cenários e diagnósticos automáticos com uma
+            interface simples. Use as funções livremente e, se quiser, faça login para
+            acessar seu espaço pessoal.
+          </p>
+          <div class="hero-actions">
+            <button class="btn" id="startDemo">Ver dashboard</button>
+            <button class="btn btn-ghost" id="exportDemo">Exportar relatório</button>
+          </div>
+          <div class="hero-kpis">
+            <div>
+              <span class="kpi-label">Saldo atual</span>
+              <strong class="kpi-value" id="kpiSaldo">R$ 8.420</strong>
+            </div>
+            <div>
+              <span class="kpi-label">Gastos do mês</span>
+              <strong class="kpi-value" id="kpiGastos">R$ 3.180</strong>
+            </div>
+            <div>
+              <span class="kpi-label">Economia mensal</span>
+              <strong class="kpi-value" id="kpiEconomia">R$ 1.120</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="app" id="dashboard">
+        <div class="section-head">
+          <h2>Dashboard inteligente</h2>
+          <p>
+            Visão geral da sua saúde financeira, com filtros e alertas por categoria.
+          </p>
+        </div>
+        <div class="app-shell hud-panel">
+          <aside class="sidebar">
+            <div class="sidebar-group">
+              <span class="sidebar-title">Navegação</span>
+              <button class="nav-btn is-active">Visão geral</button>
+              <button class="nav-btn">Lançamentos</button>
+              <button class="nav-btn">Metas</button>
+              <button class="nav-btn">Simulações</button>
+              <button class="nav-btn">Alertas</button>
+            </div>
+            <div class="sidebar-group">
+              <span class="sidebar-title">Filtro</span>
+              <select id="periodFilter">
+                <option value="30">Últimos 30 dias</option>
+                <option value="90">Últimos 90 dias</option>
+                <option value="180">Últimos 180 dias</option>
+              </select>
+            </div>
+            <div class="sidebar-group">
+              <span class="sidebar-title">Status</span>
+              <p class="status-pill">Sincronizado agora</p>
+            </div>
+          </aside>
+          <div class="workspace">
+            <div class="workspace-row">
+              <div class="metric hud-panel">
+                <span>Saldo projetado</span>
+                <strong id="saldoProjetado">R$ 12.980</strong>
+                <small>+8,2% no período</small>
+              </div>
+              <div class="metric hud-panel">
+                <span>Gasto crítico</span>
+                <strong id="gastoCritico">Transporte</strong>
+                <small>Excedeu limite em 12%</small>
+              </div>
+              <div class="metric hud-panel">
+                <span>Nível financeiro</span>
+                <strong id="nivelFinanceiro">A-3</strong>
+                <small>Consistência em alta</small>
+              </div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-block hud-panel">
+                <div class="chart-header">
+                  <h3>Gastos por categoria</h3>
+                  <button class="link-btn">Ver detalhes</button>
+                </div>
+                <svg viewBox="0 0 220 120" class="donut" aria-label="Gráfico de gastos">
+                  <circle cx="60" cy="60" r="46" class="donut-bg" />
+                  <circle cx="60" cy="60" r="46" class="donut-seg a" />
+                  <circle cx="60" cy="60" r="46" class="donut-seg b" />
+                  <circle cx="60" cy="60" r="46" class="donut-seg c" />
+                  <circle cx="60" cy="60" r="46" class="donut-seg d" />
+                  <text x="60" y="60" class="donut-label" text-anchor="middle" dy="4" id="donutTotal">R$ 3.180</text>
+                  <g class="legend" transform="translate(130 20)" id="donutLegend">
+                    <text x="0" y="0">Moradia</text>
+                    <text x="0" y="20">Alimentação</text>
+                    <text x="0" y="40">Transporte</text>
+                    <text x="0" y="60">Lazer</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="chart-block hud-panel">
+                <div class="chart-header">
+                  <h3>Evolução financeira</h3>
+                  <button class="link-btn">Comparar</button>
+                </div>
+                <svg viewBox="0 0 260 120" class="line" aria-label="Gráfico de evolução">
+                  <polyline class="line-path" id="trendLine" points="0,90 40,70 80,65 120,40 160,35 200,30 240,20" />
+                  <circle cx="120" cy="40" r="3" class="line-point" />
+                  <circle cx="240" cy="20" r="4" class="line-point" />
+                  <text x="0" y="110" id="trendLabel1">Jan</text>
+                  <text x="70" y="110" id="trendLabel2">Mar</text>
+                  <text x="140" y="110" id="trendLabel3">Jun</text>
+                  <text x="210" y="110" id="trendLabel4">Set</text>
+                </svg>
+              </div>
+            </div>
+            <div class="table" id="categoryTable">
+              <div class="table-row table-head">
+                <span>Categoria</span>
+                <span>Gasto</span>
+                <span>Limite</span>
+                <span>Status</span>
+              </div>
+              <div class="table-row">
+                <span>Moradia</span>
+                <span>R$ 1.400</span>
+                <span>R$ 1.600</span>
+                <span class="tag ok">Dentro</span>
+              </div>
+              <div class="table-row">
+                <span>Alimentação</span>
+                <span>R$ 980</span>
+                <span>R$ 1.000</span>
+                <span class="tag warn">Atenção</span>
+              </div>
+              <div class="table-row">
+                <span>Transporte</span>
+                <span>R$ 620</span>
+                <span>R$ 550</span>
+                <span class="tag danger">Excedido</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="simulator" id="simulador">
+        <div class="section-head">
+          <h2>Simulador de cenários</h2>
+          <p>Altere renda, gastos e investimentos para ver projeções rápidas.</p>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-inputs">
+            <label>Renda mensal</label>
+            <input type="range" min="2500" max="15000" value="6800" step="100" id="rendaRange" />
+            <span class="range-value" id="rendaValue">R$ 6.800</span>
+            <label>Gastos mensais</label>
+            <input type="range" min="1000" max="9000" value="3600" step="100" id="gastosRange" />
+            <span class="range-value" id="gastosValue">R$ 3.600</span>
+            <label>Investimento mensal</label>
+            <input type="range" min="0" max="4000" value="900" step="50" id="investRange" />
+            <span class="range-value" id="investValue">R$ 900</span>
+            <label>Taxa mensal (%)</label>
+            <input type="range" min="0.1" max="2" value="0.7" step="0.1" id="taxaRange" />
+            <span class="range-value" id="taxaValue">0,7%</span>
+            <label>Meta (R$)</label>
+            <input type="range" min="10000" max="100000" value="45000" step="1000" id="metaRange" />
+            <span class="range-value" id="metaValue">R$ 45.000</span>
+          </div>
+          <div class="sim-output hud-panel">
+            <div class="sim-kpi">
+              <span>Economia mensal</span>
+              <strong id="ecoMensal">R$ 2.300</strong>
+            </div>
+            <div class="sim-kpi">
+              <span>Saldo projetado em 24 meses</span>
+              <strong id="saldoFuturo">R$ 71.240</strong>
+            </div>
+            <div class="sim-kpi">
+              <span>Tempo para atingir a meta</span>
+              <strong id="tempoMeta">14 meses</strong>
+            </div>
+            <div class="sim-bar">
+              <div class="sim-bar-fill" id="metaProgress"></div>
+              <span>Progresso estimado</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subscriptions" id="assinaturas">
+        <div class="section-head">
+          <h2>Radar de assinaturas</h2>
+          <p>Controle de despesas recorrentes com total automático e status em tempo real.</p>
+        </div>
+        <div class="subscriptions-summary hud-panel">
+          <div>
+            <span class="kpi-label">Total mensal</span>
+            <strong class="kpi-value" id="subsTotal">R$ 262</strong>
+          </div>
+          <div>
+            <span class="kpi-label">Assinaturas ativas</span>
+            <strong class="kpi-value" id="subsCount">3</strong>
+          </div>
+          <div>
+            <span class="kpi-label">Próximo vencimento</span>
+            <strong class="kpi-value" id="subsNext">Hoje</strong>
+          </div>
+        </div>
+        <div class="subscriptions-grid">
+          <div class="subscription-card hud-panel" data-subscription>
+            <div class="sub-header">
+              <h3>Streaming</h3>
+              <span class="tag ok">Normal</span>
+            </div>
+            <p>Renovação em 5 dias</p>
+            <div class="sub-controls">
+              <input type="range" min="20" max="120" value="55" data-price />
+              <span class="sub-price">R$ 55</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked data-active />
+              <span>Ativo</span>
+            </label>
+          </div>
+          <div class="subscription-card hud-panel" data-subscription>
+            <div class="sub-header">
+              <h3>Internet</h3>
+              <span class="tag warn">Reajuste</span>
+            </div>
+            <p>Reajuste previsto no próximo ciclo</p>
+            <div class="sub-controls">
+              <input type="range" min="80" max="200" value="129" data-price />
+              <span class="sub-price">R$ 129</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked data-active />
+              <span>Ativo</span>
+            </label>
+          </div>
+          <div class="subscription-card hud-panel" data-subscription>
+            <div class="sub-header">
+              <h3>Curso online</h3>
+              <span class="tag danger">Atraso</span>
+            </div>
+            <p>Pagamento vence hoje</p>
+            <div class="sub-controls">
+              <input type="range" min="40" max="150" value="79" data-price />
+              <span class="sub-price">R$ 79</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked data-active />
+              <span>Ativo</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="diagnostic" id="diagnostico">
+        <div class="section-head">
+          <h2>Diagnóstico financeiro</h2>
+          <p>Leituras automáticas com avisos simples sobre seus gastos.</p>
+        </div>
+        <div class="diagnostic-grid">
+          <div class="diagnostic-panel hud-panel">
+            <h3>Padrões detectados</h3>
+            <ul id="diagnosticList">
+              <li>Gastos com delivery aumentaram nas últimas semanas.</li>
+              <li>Taxa de poupança ficou estável.</li>
+              <li>Entradas extras de renda aparecem no fim de semana.</li>
+            </ul>
+          </div>
+          <div class="diagnostic-panel hud-panel">
+            <h3>Alertas automáticos</h3>
+            <div id="alertList">
+              <div class="alert warning">Transporte acima do limite definido.</div>
+              <div class="alert success">Meta “Viagem” está avançando bem.</div>
+              <div class="alert danger">Saldo previsto para o próximo mês está baixo.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="goals" id="metas">
+        <div class="section-head">
+          <h2>Sistema de metas</h2>
+          <p>Objetivos financeiros com progresso visual.</p>
+        </div>
+        <div class="goal-board">
+          <div class="goal hud-panel">
+            <div>
+              <h4>Reserva de emergência</h4>
+              <p>R$ 18.000 até dez/26</p>
+            </div>
+            <div class="progress">
+              <div class="progress-fill" style="width: 62%"></div>
+            </div>
+            <span class="goal-status">62% concluído</span>
+          </div>
+          <div class="goal hud-panel">
+            <div>
+              <h4>Viagem</h4>
+              <p>R$ 28.000 até mar/27</p>
+            </div>
+            <div class="progress">
+              <div class="progress-fill" style="width: 41%"></div>
+            </div>
+            <span class="goal-status">41% concluído</span>
+          </div>
+          <div class="goal hud-panel">
+            <div>
+              <h4>Notebook profissional</h4>
+              <p>R$ 8.000 até ago/26</p>
+            </div>
+            <div class="progress">
+              <div class="progress-fill" style="width: 78%"></div>
+            </div>
+            <span class="goal-status">78% concluído</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="toast" id="toast">Relatório exportado com sucesso.</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
